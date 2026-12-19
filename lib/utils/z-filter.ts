@@ -3,29 +3,16 @@ export function normalizeZValues(zValues: number[]): number[] {
 }
 
 export function parseZFilterInput(input: string): number[] | null {
+  const trimmed = input.trim()
+  if (trimmed === "") return null
+
+  const parts = trimmed.split(",")
   const zValues: number[] = []
-  let current = ""
-
-  for (const char of input) {
-    if (char >= "0" && char <= "9") {
-      current += char
-      continue
-    }
-
-    if (char === "," || char === " " || char === "\t" || char === "\n") {
-      if (char === ",") {
-        if (current === "") return null
-        zValues.push(Number(current))
-        current = ""
-      }
-      continue
-    }
-
-    return null
+  for (const part of parts) {
+    const token = part.trim()
+    if (!/^\d+$/.test(token)) return null
+    zValues.push(Number(token))
   }
-
-  if (current !== "") zValues.push(Number(current))
-  if (zValues.length === 0) return null
 
   return normalizeZValues(zValues)
 }

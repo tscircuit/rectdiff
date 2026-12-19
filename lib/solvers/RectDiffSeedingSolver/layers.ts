@@ -9,7 +9,7 @@ function layerSortKey(n: string) {
   if (L === "bottom") return 1_000_000
   const m = /^inner(\d+)$/i.exec(L)
   if (m) return parseInt(m[1]!, 10) || 0
-  return 100 + L.charCodeAt(0)
+  return 100 + (L.length > 0 ? L.charCodeAt(0) : 0)
 }
 
 export function canonicalizeLayerOrder(names: string[]) {
@@ -84,6 +84,17 @@ export function obstacleZs(ob: Obstacle, zIndexByName: Map<string, number>) {
 export function obstacleToXYRect(ob: Obstacle): XYRect | null {
   const w = ob.width
   const h = ob.height
-  if (typeof w !== "number" || typeof h !== "number") return null
+  if (
+    typeof w !== "number" ||
+    typeof h !== "number" ||
+    !Number.isFinite(w) ||
+    !Number.isFinite(h) ||
+    w <= 0 ||
+    h <= 0 ||
+    !Number.isFinite(ob.center.x) ||
+    !Number.isFinite(ob.center.y)
+  ) {
+    return null
+  }
   return { x: ob.center.x - w / 2, y: ob.center.y - h / 2, width: w, height: h }
 }

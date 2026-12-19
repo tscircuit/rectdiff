@@ -18,6 +18,7 @@ export function projectToUncoveredSegments(
   const p1 = primaryEdge.end[axis]
   const pMin = Math.min(p0, p1)
   const pMax = Math.max(p0, p1)
+  if (pMax - pMin <= EPS) return []
 
   const clamp = (v: number) => Math.max(pMin, Math.min(pMax, v))
 
